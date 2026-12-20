@@ -377,3 +377,11 @@ def test_bridge_status_groups_tasks_and_unread_scopes(tmp_home) -> None:
     assert [m["subject"] for m in st["unread_messages"]["direct"]] == ["Direct"]
     assert [m["subject"] for m in st["unread_messages"]["workspace_scoped"]] == ["Repo scoped"]
     assert [m["subject"] for m in st["unread_messages"]["unscoped_broadcasts"]] == ["Broadcast"]
+
+
+def test_check_inbox_rejects_blank_target(tmp_home) -> None:
+    data_dir = tmp_home["data_dir"]
+    for blank in ("", "   "):
+        with pytest.raises(ValueError, match="target must be non-empty"):
+            ledger.check_inbox(blank, data_dir=data_dir)
+    assert not (data_dir / "bridge.db").exists()
