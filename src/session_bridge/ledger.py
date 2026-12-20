@@ -1165,6 +1165,8 @@ def check_inbox(
     include_broadcasts: Optional[bool] = None,
     data_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
+    if not (target or "").strip():
+        raise ValueError("target must be non-empty")
     _, db_path, ledger_md_path = _resolve_storage(data_dir)
     if not db_path.is_file():
         return {"messages": [], "acknowledged_ids": []}
